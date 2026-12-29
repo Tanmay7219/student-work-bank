@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - Work Bank{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto w-full px-6 py-12 flex-1">
+    <h1 class="font-headline text-3xl font-bold text-primary mb-8">Messages</h1>
+
+    <div class="bg-surface-container-lowest rounded-2xl ambient-shadow overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[520px]">
+        <!-- Conversations List -->
+        <aside class="md:col-span-4 bg-surface-container-low p-4 space-y-2">
+            {% for p in partners %}
+            <a href="?with={{ p.user.id }}" class="flex items-center gap-3 p-3.5 rounded-xl transition-colors {% if active_partner and active_partner.id == p.user.id %}bg-surface-container-lowest ambient-shadow{% else %}hover:bg-surface-container{% endif %}">
+                <div class="w-11 h-11 rounded-full bg-primary-fixed text-primary font-bold font-headline flex items-center justify-center shrink-0">
+                    {{ p.user.profile.initials }}
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-headline font-bold text-sm text-primary truncate">{{ p.user.profile.full_name }}</span>
+                        {% if p.unread %}
+                            <span class="bg-secondary text-on-secondary text-[10px] font-bold px-2 py-0.5 rounded-full">{{ p.unread }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-xs text-on-surface-variant truncate">{% if p.last_message %}{{ p.last_message.body }}{% else %}Start a conversation{% endif %}</p>
+                </div>
+            </a>
+            {% empty %}
+            <div class="p-6 text-center text-sm text-on-surface-variant">
+                No conversations yet. Visit a student or client profile to send a message.
+            </div>
+            {% endfor %}
+        </aside>
+
+        <!-- Active Thread -->
+        <section class="md:col-span-8 flex flex-col justify-between">
+            {% if active_partner %}
+                <div class="px-6 py-4 bg-surface-bright flex items-center justify-between">
+                    <a href="{% url 'workbank:profile_detail' active_partner.id %}" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-full bg-primary text-on-primary text-sm font-bold flex items-center justify-center font-headline">
+                            {{ active_partner.profile.initials }}
+                        </div>
+                        <div>
+                            <div class="font-headline font-bold text-primary group-hover:underline">{{ active_partner.profile.full_name }}</div>
+                            <div class="text-xs text-on-surface-variant">{{ active_partner.profile.headline|default:active_partner.profile.get_role_display }}</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="flex-1 p-6 space-y-4 overflow-y-auto max-h-[380px]">
+                    {% for m in thread_messages %}
+                    <div class="flex {% if m.sender_id == user.id %}justify-end{% else %}justify-start{% endif %}">
+                        <div class="max-w-[75%] px-4 py-3 rounded-2xl text-sm {% if m.sender_id == user.id %}bg-primary text-on-primary rounded-br-sm{% else %}bg-surface-container-low text-on-surface rounded-bl-sm{% endif %}">
+                            <p>{{ m.body }}</p>
+                            <div class="text-[10px] mt-1 opacity-70">{{ m.created_at|date:"M d, H:i" }}</div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-sm text-on-surface-variant py-12">Say hello to {{ active_partner.profile.full_name }}!</p>
+                    {% endfor %}
+                </div>
+
+                <form method="post" action="{% url 'workbank:send_message' active_partner.id %}" class="p-4 bg-surface-container-low flex gap-3 items-center">
+                    {% csrf_token %}
+                    <input type="text" name="body" required placeholder="Write a message..." class="flex-1 bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed"/>
+                    <button type="submit" class="bg-secondary text-on-secondary px-6 py-3 rounded-xl font-headline font-bold text-sm hover:opacity-90 flex items-center gap-1.5">
+                        Send <span class="material-symbols-outlined text-[18px]">send</span>
+                    </button>
+                </form>
+            {% else %}
+                <div class="flex-1 flex flex-col items-center justify-center p-12 text-center">
+                    <span class="material-symbols-outlined text-5xl text-primary-fixed-dim mb-3">forum</span>
+                    <h2 class="font-headline font-bold text-xl text-primary mb-2">Your Inbox</h2>
+                    <p class="text-sm text-on-surface-variant max-w-sm">Select a conversation or browse profiles to connect with students and employers.</p>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

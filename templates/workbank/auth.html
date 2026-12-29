@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}Work Bank - {% if mode == 'register' %}Create Account{% else %}Sign In{% endif %}{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="flex w-full min-h-screen">
+    <!-- Left Pane: Editorial Imagery -->
+    <div class="hidden lg:flex w-[45%] relative overflow-hidden bg-primary-container">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 hover:scale-105" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&auto=format&fit=crop&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/80 to-primary-container/90 backdrop-blur-[2px]"></div>
+        <div class="relative z-10 flex flex-col justify-between p-16 w-full h-full">
+            <a href="{% url 'workbank:landing' %}" class="text-3xl font-headline font-black tracking-tight text-on-primary flex items-center gap-2">
+                <span class="material-symbols-outlined fill-icon text-3xl">account_balance</span>
+                Work Bank
+            </a>
+            <div class="mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-highest/20 backdrop-blur-md mb-8">
+                    <span class="material-symbols-outlined text-secondary-fixed text-sm fill-icon">star</span>
+                    <span class="font-label text-sm font-medium text-on-primary">The Digital Curator</span>
+                </div>
+                <h2 class="font-headline text-5xl font-extrabold text-on-primary leading-tight mb-6">
+                    {% if mode == 'register' %}Elevate your<br/>academic career.{% else %}Welcome back<br/>to the network.{% endif %}
+                </h2>
+                <p class="font-body text-lg text-primary-fixed-dim max-w-md">
+                    Join an exclusive marketplace where premium talent meets forward-thinking employers. No generic listings, only curated opportunities.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Pane: Interaction Canvas -->
+    <div class="w-full lg:w-[55%] flex flex-col items-center justify-center p-6 sm:p-12 lg:p-20 bg-surface relative z-20">
+        <div class="lg:hidden mb-8 text-center w-full">
+            <a href="{% url 'workbank:landing' %}" class="text-2xl font-headline font-black tracking-tight text-primary inline-flex items-center gap-2">
+                <span class="material-symbols-outlined fill-icon">account_balance</span>
+                Work Bank
+            </a>
+        </div>
+
+        <div class="w-full max-w-[480px] bg-surface-container-lowest rounded-[1.5rem] p-8 sm:p-12 ambient-shadow">
+            <h1 class="font-headline text-3xl font-bold text-on-surface mb-3 tracking-tight">
+                {% if mode == 'register' %}Create an account{% else %}Sign in to Work Bank{% endif %}
+            </h1>
+            <p class="font-body text-base text-on-surface-variant mb-8">
+                {% if mode == 'register' %}
+                    Step into the curated network. Choose your path below to begin.
+                {% else %}
+                    Enter your credentials to access your dashboard and opportunities.
+                {% endif %}
+            </p>
+
+            {% if form.non_field_errors %}
+                <div class="mb-6 bg-error-container text-on-error-container px-4 py-3 rounded-xl text-sm font-medium">
+                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" class="space-y-5" action="{% if mode == 'register' %}{% url 'workbank:register' %}{% else %}{% url 'workbank:login' %}{% endif %}">
+                {% csrf_token %}
+                {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}"/>{% endif %}
+
+                {% if mode == 'register' %}
+                    <!-- Role Toggle Pill -->
+                    <input type="hidden" name="role" id="role-input" value="{{ selected_role|default:'student' }}"/>
+                    <div class="flex bg-surface-container-low rounded-full p-1.5 mb-6">
+                        <button type="button" data-role="student" class="role-btn flex-1 py-3 px-4 rounded-full font-label text-sm font-semibold transition-all">
+                            I am a Student
+                        </button>
+                        <button type="button" data-role="employer" class="role-btn flex-1 py-3 px-4 rounded-full font-label text-sm font-semibold transition-all">
+                            I am an Employer
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block font-label text-sm font-semibold text-on-surface-variant ml-1" for="full_name" id="name-label">
+                            Full Name
+                        </label>
+                        <div class="relative group">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">badge</span>
+                            <input class="w-full bg-surface-container-low text-on-surface font-body text-base rounded-xl py-3.5 pl-12 pr-4 border-none focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest focus:outline-none transition-all placeholder:text-outline-variant" id="full_name" name="full_name" value="{{ form.full_name.value|default:'' }}" placeholder="Alex Rivera" type="text"/>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="space-y-2">
+                    <label class="block font-label text-sm font-semibold text-on-surface-variant ml-1" for="email">
+                        Email Address
+                    </label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">mail</span>
+                        <input class="w-full bg-surface-container-low text-on-surface font-body text-base rounded-xl py-3.5 pl-12 pr-4 border-none focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest focus:outline-none transition-all placeholder:text-outline-variant" id="email" name="email" value="{{ form.email.value|default:'' }}" placeholder="name@university.edu" required type="email"/>
+                    </div>
+                    {% if form.email.errors %}
+                        <p class="text-error text-xs ml-1">{{ form.email.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-label text-sm font-semibold text-on-surface-variant ml-1" for="password">
+                        Password
+                    </label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">lock</span>
+                        <input class="w-full bg-surface-container-low text-on-surface font-body text-base rounded-xl py-3.5 pl-12 pr-4 border-none focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest focus:outline-none transition-all placeholder:text-outline-variant" id="password" name="password" placeholder="{% if mode == 'register' %}Create a secure password (6+ chars){% else %}Enter your password{% endif %}" required type="password"/>
+                    </div>
+                    {% if form.password.errors %}
+                        <p class="text-error text-xs ml-1">{{ form.password.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <button class="w-full mt-4 bg-gradient-primary text-on-primary font-headline font-bold text-lg rounded-[1.5rem] py-4 shadow-[0_8px_20px_rgba(0,32,69,0.12)] hover:shadow-[0_15px_30px_rgba(0,32,69,0.2)] transform hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200" type="submit">
+                    {% if mode == 'register' %}Join the Network{% else %}Sign In{% endif %}
+                </button>
+            </form>
+
+            {% if mode == 'login' %}
+                <div class="mt-6 bg-surface-container-low rounded-xl p-4 text-xs text-on-surface-variant space-y-1">
+                    <div class="font-bold text-primary mb-1">Demo Accounts</div>
+                    <div>Student: <code class="font-semibold">student@workbank.edu</code> / <code>student123</code></div>
+                    <div>Employer: <code class="font-semibold">employer@workbank.edu</code> / <code>employer123</code></div>
+                </div>
+            {% endif %}
+
+            <div class="mt-8 text-center">
+                {% if mode == 'register' %}
+                    <p class="font-body text-sm text-on-surface-variant">
+                        Already have an account?
+                        <a class="font-bold text-primary hover:text-secondary transition-colors underline decoration-primary-fixed underline-offset-4" href="{% url 'workbank:login' %}">Login here</a>
+                    </p>
+                {% else %}
+                    <p class="font-body text-sm text-on-surface-variant">
+                        New to Work Bank?
+                        <a class="font-bold text-primary hover:text-secondary transition-colors underline decoration-primary-fixed underline-offset-4" href="{% url 'workbank:register' %}">Create an account</a>
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="absolute top-1/4 right-1/4 w-64 h-64 bg-primary-fixed/30 rounded-full blur-3xl -z-10 pointer-events-none hidden lg:block"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if mode == 'register' %}
+<script>
+    (function () {
+        const input = document.getElementById('role-input');
+        const buttons = document.querySelectorAll('.role-btn');
+        const nameLabel = document.getElementById('name-label');
+        const nameInput = document.getElementById('full_name');
+        const emailInput = document.getElementById('email');
+
+        function applyRole(role) {
+            input.value = role;
+            buttons.forEach(btn => {
+                const active = btn.dataset.role === role;
+                btn.classList.toggle('bg-primary', active);
+                btn.classList.toggle('text-on-primary', active);
+                btn.classList.toggle('shadow-[0_4px_12px_rgba(0,32,69,0.15)]', active);
+                btn.classList.toggle('text-on-surface-variant', !active);
+            });
+            if (role === 'employer') {
+                nameLabel.textContent = 'Company Name';
+                nameInput.placeholder = 'Acme Digital';
+                emailInput.placeholder = 'hiring@company.com';
+            } else {
+                nameLabel.textContent = 'Full Name';
+                nameInput.placeholder = 'Alex Rivera';
+                emailInput.placeholder = 'name@university.edu';
+            }
+        }
+
+        buttons.forEach(btn => btn.addEventListener('click', () => applyRole(btn.dataset.role)));
+        applyRole(input.value || 'student');
+    })();
+</script>
+{% endif %}
+{% endblock %}

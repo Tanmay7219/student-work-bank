@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Bank - Student Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-tint": "#455f88",
+                        "outline": "#74777f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#321b00",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#001b3c",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-surface-variant": "#43474e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "on-primary-fixed": "#001b3c",
+                        "on-background": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00723f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#d6e3ff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed": "#88f9b0",
+                        "secondary-container": "#85f6ad",
+                        "tertiary-container": "#4f2e00",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-dim": "#c8dbff",
+                        "on-primary-container": "#86a0cd",
+                        "secondary-fixed-dim": "#6bdc96",
+                        "on-tertiary-container": "#c6955e",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "surface-variant": "#d6e3ff",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#006d3c",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#133057",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary": "#002045",
+                        "tertiary-fixed-dim": "#f2bc82"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm dark:shadow-none bg-slate-100 dark:bg-slate-900 border-b-0 transition-all text-blue-900 dark:text-blue-400 font-headline">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<!-- Brand Logo -->
+<a class="text-2xl font-black tracking-tight text-blue-900 dark:text-white" href="#">Work Bank</a>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Home</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Browse Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Post Work</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Dashboard</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<a class="text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg px-4 py-2 scale-95 active:opacity-80 transition-transform" href="#">Login</a>
+<a class="text-sm font-bold bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl px-6 py-2 scale-95 active:opacity-80 transition-transform hover:bg-slate-50 dark:hover:bg-slate-900 shadow-[0_20px_40px_rgba(0,27,60,0.06)]" href="#">Register</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto px-6 py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Profile Card & Quick Info (Asymmetric Layout) -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Hero Profile Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_20px_40px_rgba(0,27,60,0.06)] relative overflow-hidden group hover:bg-surface-bright transition-colors duration-300">
+<!-- Decorative Gradient Blur -->
+<div class="absolute -top-16 -right-16 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<img alt="Profile Picture" class="w-32 h-32 rounded-full object-cover mb-6 ring-4 ring-surface-container-low" data-alt="close-up portrait of a young professional woman with warm natural lighting and a confident smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVYXBd8yTXdtHuqF3zpXAehx-D06OxRSHoaPDighsJzIRyR5M9_aO8zZKFzDOp-IKHfhOjRIMMuiSpoG4Ag3HkFonsA9NSGriB7QcfkDV9mH4dttrTy2umjv_9OQDlO67i6cqoQM8-GCd2S6W3Jxx5vc0Tuzt4sGvZp6kXItirEjPQ8XyHJ-qXAJrgtwsDkHDtXmpEwiqtcbaRoGK-5xU7HBlw-iv4SOFLdVGBWQ0DTjdeYnLh5qs0d2PC91tC2Uyn3gnqkvPy_NUH"/>
+<h1 class="font-headline text-headline-md font-bold text-primary mb-1">Sarah Jenkins</h1>
+<p class="font-body text-body-md text-on-surface-variant mb-4">Computer Science Major, Junior</p>
+<!-- Verified Badge -->
+<div class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-medium mb-6">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        University Verified
+                    </div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl py-3 font-semibold shadow-[0_20px_40px_rgba(0,27,60,0.06)] transition-transform scale-95 active:opacity-80">Message Sarah</button>
+<button class="w-full mt-3 bg-secondary text-on-secondary rounded-xl py-3 font-semibold shadow-[0_20px_40px_rgba(0,27,60,0.06)] transition-transform scale-95 active:opacity-80">Hire Now</button>
+</div>
+</div>
+<!-- Availability Bento Box -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="font-headline text-lg font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                    Availability
+                </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant font-medium">Weekdays</span>
+<span class="text-primary font-semibold">Evenings Only</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant font-medium">Weekends</span>
+<span class="text-secondary font-semibold">Open Availability</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant font-medium">Max Hours</span>
+<span class="text-primary font-semibold">20 hrs/week</span>
+</div>
+</div>
+</div>
+<!-- Hourly Rate Bento Box -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col items-center justify-center text-center">
+<h3 class="font-headline text-lg font-bold text-primary mb-2">Base Rate</h3>
+<span class="font-headline text-[3.5rem] leading-none font-bold text-primary mb-2">$25</span>
+<span class="text-on-surface-variant text-sm font-medium">per hour</span>
+</div>
+</div>
+<!-- Right Column: Details & Feedback -->
+<div class="lg:col-span-8 space-y-12">
+<!-- About Section -->
+<section class="bg-surface-container-low p-8 rounded-xl">
+<h2 class="font-headline text-headline-md font-bold text-primary mb-4">About Me</h2>
+<p class="font-body text-body-md text-on-surface-variant leading-relaxed mb-6">
+                    I am a highly motivated Computer Science student with a passion for building robust web applications. I have experience working with modern JavaScript frameworks and am eager to apply my skills to real-world projects. I pride myself on clear communication and delivering quality work on time.
+                </p>
+</section>
+<!-- Education & Skills (Asymmetric Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Education -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(0,27,60,0.06)] group hover:bg-surface-bright transition-colors duration-300">
+<h2 class="font-headline text-xl font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">school</span>
+                        Education
+                    </h2>
+<div class="space-y-4">
+<div>
+<h4 class="font-semibold text-primary">University of Technology</h4>
+<p class="text-sm text-on-surface-variant">B.S. Computer Science</p>
+<p class="text-xs text-on-surface-variant mt-1">Expected Graduation: 2025</p>
+</div>
+<div>
+<h4 class="font-semibold text-primary">Relevant Coursework</h4>
+<p class="text-sm text-on-surface-variant">Data Structures, Algorithms, Web Development, UI/UX Design</p>
+</div>
+</div>
+</section>
+<!-- Skills Chips -->
+<section class="bg-surface-container-low p-8 rounded-xl">
+<h2 class="font-headline text-xl font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">psychology</span>
+                        Top Skills
+                    </h2>
+<div class="flex flex-wrap gap-3">
+<span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium">JavaScript</span>
+<span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium">React</span>
+<span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium">Tailwind CSS</span>
+<span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium">UI Design</span>
+<span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium">Figma</span>
+<span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium">Node.js</span>
+</div>
+</section>
+</div>
+<!-- Ratings & Feedback -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(0,27,60,0.06)]">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline text-headline-md font-bold text-primary">Ratings &amp; Feedback</h2>
+<div class="flex items-center gap-2">
+<span class="font-headline text-2xl font-bold text-primary">4.9</span>
+<div class="flex text-tertiary-fixed-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="text-sm text-on-surface-variant ml-2">(12 Reviews)</span>
+</div>
+</div>
+<!-- Review Items -->
+<div class="space-y-6">
+<!-- Review 1 -->
+<div class="border-b border-outline-variant/15 pb-6 last:border-0 last:pb-0">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-semibold text-primary">Frontend Development Project</h4>
+<p class="text-xs text-on-surface-variant">Tech Startup Inc. - Oct 2023</p>
+</div>
+<div class="flex text-tertiary-fixed-dim text-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant mt-2 italic">"Sarah was fantastic to work with. She delivered the frontend components ahead of schedule and the code quality was excellent. Highly recommend!"</p>
+</div>
+<!-- Review 2 -->
+<div class="border-b border-outline-variant/15 pb-6 last:border-0 last:pb-0">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-semibold text-primary">Website Redesign</h4>
+<p class="text-xs text-on-surface-variant">Local Bakery - Sep 2023</p>
+</div>
+<div class="flex text-tertiary-fixed-dim text-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant mt-2 italic">"Very professional and communicative. Helped us modernize our online presence significantly."</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200/15 dark:border-slate-800/15 bg-slate-50 dark:bg-slate-950 font-body">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8 text-blue-900 dark:text-blue-400">
+<span class="text-lg font-bold text-blue-900 dark:text-white font-headline">Work Bank</span>
+<div class="flex gap-6 flex-wrap justify-center text-sm font-medium">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Help Center</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Contact Support</a>
+</div>
+<span class="text-sm text-slate-500 dark:text-slate-400">© 2024 Work Bank for Students. The Digital Curator.</span>
+</div>
+</footer>
+</body></html>

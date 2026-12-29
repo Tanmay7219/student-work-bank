@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }} - Work Bank{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto w-full px-6 py-16">
+    <h1 class="font-headline text-4xl font-extrabold text-primary mb-3">{{ page.title }}</h1>
+    <p class="text-on-surface-variant text-lg mb-10">{{ page.subtitle }}</p>
+    <div class="space-y-6">
+        {% for heading, body in page.sections %}
+        <section class="bg-surface-container-lowest rounded-2xl p-8 ambient-shadow">
+            <h2 class="font-headline text-xl font-bold text-primary mb-2">{{ heading }}</h2>
+            <p class="text-on-surface-variant leading-relaxed">{{ body }}</p>
+        </section>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

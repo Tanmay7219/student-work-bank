@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Work Bank - Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Left Column: Overview & Earnings -->
+    <div class="lg:col-span-8 flex flex-col gap-10">
+        <!-- Welcome Hero Banner -->
+        <div class="bg-gradient-to-r from-primary to-primary-container rounded-2xl p-8 text-on-primary relative overflow-hidden ambient-shadow">
+            <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h1 class="font-headline text-3xl font-bold mb-2">Welcome back, {{ profile.full_name }}</h1>
+                    <p class="font-body text-inverse-on-surface opacity-90 max-w-md">Here's an overview of your active gigs and recent earnings. Keep up the great work.</p>
+                </div>
+                {% if profile.is_verified %}
+                <div class="bg-surface-container-lowest/20 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-2 shrink-0">
+                    <span class="material-symbols-outlined text-secondary-fixed-dim fill-icon text-[20px]">verified</span>
+                    <span class="font-label text-sm font-medium text-white">Verified Student</span>
+                </div>
+                {% endif %}
+            </div>
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-surface-variant/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -right-10 -bottom-20 w-48 h-48 bg-secondary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+        </div>
+
+        <!-- Earning Summary Widget -->
+        <section class="bg-surface-container-low rounded-2xl p-8 flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                <div>
+                    <h2 class="font-headline text-xl font-bold text-on-surface mb-1">Earning Summary</h2>
+                    <p class="font-body text-on-surface-variant text-sm">{{ period_label }} Total: <span class="font-bold text-secondary">{{ period_total_display }}</span></p>
+                </div>
+                <div class="flex gap-2">
+                    <a href="?period=30d" class="px-4 py-2 rounded-lg font-label text-sm font-semibold transition-colors {% if period == '30d' %}bg-surface-container-lowest text-primary ambient-shadow{% else %}text-on-surface-variant hover:bg-surface-container-highest{% endif %}">30 Days</a>
+                    <a href="?period=ytd" class="px-4 py-2 rounded-lg font-label text-sm font-semibold transition-colors {% if period == 'ytd' %}bg-surface-container-lowest text-primary ambient-shadow{% else %}text-on-surface-variant hover:bg-surface-container-highest{% endif %}">YTD</a>
+                </div>
+            </div>
+
+            <!-- Dynamic Bar Chart -->
+            <div class="w-full h-56 bg-surface-container-lowest rounded-xl flex items-end px-5 pt-10 pb-8 gap-4 relative">
+                <div class="flex flex-col justify-between text-[11px] font-label text-on-surface-variant opacity-75 h-full pb-6 pr-2 shrink-0">
+                    <span>{{ chart_max_display }}</span>
+                    <span>{{ chart_mid_display }}</span>
+                    <span>₹0</span>
+                </div>
+                <div class="flex-grow flex items-end justify-around h-full gap-3">
+                    {% for b in chart_buckets %}
+                    <div class="flex flex-col items-center justify-end h-full flex-1 max-w-[72px] group">
+                        <div class="relative w-full rounded-t-lg transition-all duration-300
+                            {% if b.is_latest %}bg-gradient-to-t from-primary-container to-primary shadow-[0_10px_20px_rgba(0,32,69,0.2)]
+                            {% elif b.is_peak %}bg-secondary-container hover:bg-secondary-fixed
+                            {% else %}bg-surface-variant hover:bg-surface-dim{% endif %}"
+                            style="height: {{ b.height_pct }}%;">
+                            <span class="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-1 rounded text-[11px] font-label font-semibold
+                                {% if b.is_latest %}bg-primary text-on-primary{% else %}bg-surface-container-highest text-primary opacity-0 group-hover:opacity-100{% endif %} transition-opacity">
+                                {{ b.display }}
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-on-surface-variant font-label mt-2">{{ b.label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Gigs List -->
+        <section class="flex flex-col gap-6">
+            <div class="flex justify-between items-center">
+                <h2 class="font-headline text-2xl font-bold text-on-surface">Active Gigs &amp; Applications</h2>
+                <a class="font-label text-sm font-semibold text-primary hover:text-primary-container transition-colors flex items-center gap-1" href="{% url 'workbank:job_list' %}">
+                    Browse More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="flex flex-col gap-4">
+                {% for app in active_gigs %}
+                <a href="{% url 'workbank:job_detail' app.job.pk %}" class="bg-surface-container-lowest p-6 rounded-xl hover:bg-surface-bright ambient-shadow transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 group">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary fill-icon">{{ app.job.icon_name }}</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline text-lg font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">{{ app.job.title }}</h3>
+                            <p class="font-body text-sm text-on-surface-variant">{{ app.job.employer.profile.full_name }} • {{ app.job.duration }}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-row md:flex-col items-center md:items-end justify-between gap-2 w-full md:w-auto">
+                        <span class="px-3 py-1 rounded-full font-label text-xs font-semibold w-fit
+                            {% if app.status == 'accepted' or app.status == 'shortlisted' %}bg-secondary-container text-on-secondary-container
+                            {% elif app.status == 'in_progress' %}bg-tertiary-fixed text-on-tertiary-fixed-variant
+                            {% else %}bg-surface-container-high text-primary{% endif %}">
+                            {{ app.get_status_display }}
+                        </span>
+                        <span class="font-headline font-bold text-lg text-on-surface">{{ app.job.compensation_display }}</span>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="bg-surface-container-lowest rounded-xl p-10 text-center ambient-shadow">
+                    <span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-3">work_outline</span>
+                    <h3 class="font-headline font-bold text-lg text-primary mb-1">No active gigs yet</h3>
+                    <p class="text-sm text-on-surface-variant mb-5">Browse curated student opportunities and send your first application.</p>
+                    <a href="{% url 'workbank:job_list' %}" class="inline-flex bg-secondary text-on-secondary px-6 py-2.5 rounded-xl font-headline font-bold text-sm">Find Work</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <!-- Right Column: Stats & Recommendations -->
+    <div class="lg:col-span-4 flex flex-col gap-8">
+        <!-- Quick Stats Bento -->
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-surface-container-low p-6 rounded-2xl flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-surface-tint mb-1">work_history</span>
+                <span class="font-headline text-3xl font-extrabold text-on-surface">{{ completed_count }}</span>
+                <span class="font-label text-sm text-on-surface-variant">Completed</span>
+            </div>
+            <div class="bg-surface-container-low p-6 rounded-2xl flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-surface-tint mb-1">star_rate</span>
+                <span class="font-headline text-3xl font-extrabold text-on-surface">{% if profile.review_count %}{{ profile.avg_rating }}{% else %}—{% endif %}</span>
+                <span class="font-label text-sm text-on-surface-variant">Average Rating</span>
+            </div>
+        </div>
+
+        <a href="{% url 'workbank:job_list' %}?saved=1" class="bg-surface-container-lowest p-5 rounded-xl ambient-shadow flex items-center justify-between hover:bg-surface-bright transition-colors">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-secondary-container fill-icon">bookmark</span>
+                </div>
+                <div>
+                    <div class="font-headline font-bold text-primary text-sm">Saved Opportunities</div>
+                    <div class="text-xs text-on-surface-variant">{{ saved_count }} bookmarked role{{ saved_count|pluralize }}</div>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+        </a>
+
+        <!-- Skill-Based Recommendations -->
+        <section class="bg-surface-container-low rounded-2xl p-7 flex flex-col gap-5">
+            <div>
+                <h2 class="font-headline text-xl font-bold text-on-surface mb-1">Recommended for You</h2>
+                <p class="font-body text-on-surface-variant text-sm">
+                    {% if profile.skills %}Based on your {{ profile.skill_list|slice:":2"|join:" & " }} skills.{% else %}Curated roles open right now.{% endif %}
+                </p>
+            </div>
+            <div class="flex flex-col gap-4">
+                {% for job in recommended_jobs %}
+                <div class="bg-surface-container-lowest p-5 rounded-xl hover:ambient-shadow transition-all group">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <a href="{% url 'workbank:job_detail' job.pk %}" class="font-headline text-base font-bold text-on-surface group-hover:text-primary leading-snug">{{ job.title }}</a>
+                        <form method="post" action="{% url 'workbank:toggle_save_job' job.pk %}" data-api-save-job="{{ job.pk }}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}"/>
+                            <button type="submit" class="text-on-surface-variant hover:text-secondary">
+                                <span class="material-symbols-outlined text-[20px] {% if job.id in saved_job_ids %}fill-icon text-secondary{% endif %}">{% if job.id in saved_job_ids %}bookmark{% else %}bookmark_border{% endif %}</span>
+                            </button>
+                        </form>
+                    </div>
+                    <p class="font-body text-xs text-on-surface-variant mb-4 line-clamp-2">{{ job.description }}</p>
+                    <div class="flex justify-between items-center gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            {% for skill in job.skill_list|slice:":2" %}
+                                <span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-label">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        <span class="font-headline font-bold text-sm text-secondary shrink-0">{{ job.compensation_display }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-sm text-on-surface-variant">You've applied to every open role! Check back soon.</p>
+                {% endfor %}
+            </div>
+            <a href="{% url 'workbank:job_list' %}" class="w-full text-center py-3 bg-surface-container-lowest text-primary font-label text-sm font-semibold rounded-xl hover:bg-surface-container-highest/60 transition-colors">
+                Browse All Opportunities
+            </a>
+        </section>
+    </div>
+</div>
+{% endblock %}

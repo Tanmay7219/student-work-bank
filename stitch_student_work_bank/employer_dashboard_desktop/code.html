@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employer Dashboard - Work Bank</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-tint": "#455f88",
+                        "outline": "#74777f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#321b00",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#001b3c",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-surface-variant": "#43474e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "on-primary-fixed": "#001b3c",
+                        "on-background": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00723f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#d6e3ff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed": "#88f9b0",
+                        "secondary-container": "#85f6ad",
+                        "tertiary-container": "#4f2e00",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-dim": "#c8dbff",
+                        "on-primary-container": "#86a0cd",
+                        "secondary-fixed-dim": "#6bdc96",
+                        "on-tertiary-container": "#c6955e",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "surface-variant": "#d6e3ff",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#006d3c",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#133057",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary": "#002045",
+                        "tertiary-fixed-dim": "#f2bc82"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ambient-shadow {
+            box-shadow: 0 20px 40px rgba(0, 27, 60, 0.06);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(196, 198, 207, 0.15); /* outline-variant at 15% */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm dark:shadow-none font-headline">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<!-- Brand Logo -->
+<div class="text-2xl font-black tracking-tight text-blue-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+                Work Bank
+            </div>
+<!-- Navigation Links -->
+<ul class="hidden md:flex gap-8 items-center">
+<li>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Home</a>
+</li>
+<li>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Browse Jobs</a>
+</li>
+<li>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium" href="#">Post Work</a>
+</li>
+<li>
+<!-- Active State -->
+<a class="text-blue-900 dark:text-blue-400 border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-bold text-sm flex flex-col" href="#">Dashboard</a>
+</li>
+</ul>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium scale-95 active:opacity-80 transition-transform">Login</button>
+<button class="bg-blue-900 text-white hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-blue-900 px-4 py-2 rounded-lg transition-all text-sm font-medium scale-95 active:opacity-80 transition-transform">Register</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto px-6 py-12 w-full flex flex-col gap-12">
+<!-- Hero / Welcome Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 bg-surface-container-low p-10 rounded-[2rem] ghost-border">
+<div class="max-w-2xl">
+<p class="font-label text-on-surface-variant mb-2">Welcome back to the gallery,</p>
+<h1 class="font-headline text-5xl font-extrabold text-primary tracking-tight leading-tight">
+                    Your Curated <br/> Dashboard
+                </h1>
+<p class="font-body text-on-surface-variant mt-4 text-lg max-w-md">
+                    Manage your active listings, review premium student talent, and grow your team.
+                </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col gap-1 min-w-[140px] ambient-shadow">
+<span class="font-label text-sm text-on-surface-variant">Active Gigs</span>
+<span class="font-headline text-4xl font-bold text-primary">12</span>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-xl font-headline font-bold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 ambient-shadow h-auto sm:h-[104px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                    Post a New Gig
+                </button>
+</div>
+</section>
+<!-- Complex Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Primary Content (Span 8) -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Active Listings -->
+<section class="bg-surface-container-low rounded-[2rem] p-8 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h2 class="font-headline text-2xl font-bold text-primary">Active Listings</h2>
+<button class="text-primary font-label text-sm hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Listing Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 group hover:bg-surface-bright transition-colors ambient-shadow flex flex-col justify-between min-h-[200px]">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container font-label text-xs px-3 py-1 rounded-full font-medium">Open</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">more_horiz</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-1">Senior Graphic Design Intern</h3>
+<p class="font-body text-sm text-on-surface-variant">Creative Dept • Remote</p>
+</div>
+<div class="mt-6 flex items-end justify-between border-t border-outline-variant/15 pt-4">
+<div>
+<span class="font-headline text-3xl font-extrabold text-primary">24</span>
+<span class="font-label text-xs text-on-surface-variant ml-1">Applicants</span>
+</div>
+<div class="flex -space-x-3">
+<img alt="Applicant avatar" class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="close up portrait of young professional woman with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB0MULVRjYdN8aIA17lA8VKBKmntYu3kgQT1zuDhdjhbGohwYAfEwihhgYkTnfUrkz-BxQVRjOe88F-71uJ3FVV-JyVFKyeFPGJO3awW_q0O7toUvqCy_zHXhiMkjOpvB3YSndceChyukFhKvm0FJT-e-UKvD22XTxW9N4r947-6Di1NCBWcz-TewIVipI2mpEinXOx2XqOcoWGdVdM9GhwnN9DfngtzGh7bLyM9sSy_EAKCiC-17ZLeWv1HCPAM31mOQywgvmq3uV"/>
+<img alt="Applicant avatar" class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="close up portrait of young professional man with studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjXazcvG0VZDJfjcY2_1csGeG12BDO-Yqd-x1lyJrVQaPFS9pVZI2HWKIOVESNB2NWP3TqwMQ9oYzyfoKZmGthcs_uENEMvUU4cqYwa6xA0QzaUAnLV0H4qiD_t_ipO3HlL6JNUZeYVawJkZNkqroCWLa47t_ZXGKSeimrEjzWLdr8uTdUiEPWdqd8fn9lh50gQH8TZGzLebZlMM1EGMI6TxHF_GmXXe5OJlJfXQV96y-loIYGaq58DzWS9B-FQSOJ2GV8E_dk-ANP"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center text-xs font-bold text-primary">+22</div>
+</div>
+</div>
+</div>
+<!-- Listing Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 group hover:bg-surface-bright transition-colors ambient-shadow flex flex-col justify-between min-h-[200px]">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container font-label text-xs px-3 py-1 rounded-full font-medium">Open</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">more_horiz</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-1">Data Entry Specialist</h3>
+<p class="font-body text-sm text-on-surface-variant">Operations • Hybrid</p>
+</div>
+<div class="mt-6 flex items-end justify-between border-t border-outline-variant/15 pt-4">
+<div>
+<span class="font-headline text-3xl font-extrabold text-primary">8</span>
+<span class="font-label text-xs text-on-surface-variant ml-1">Applicants</span>
+</div>
+<div class="flex -space-x-3">
+<img alt="Applicant avatar" class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="smiling young woman with dark hair in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtigS5rukS-6l9Cf8zDh7DGxMR2DM0myBkpugzMlnwZ_hLitTylpG_Ui39rB4cYAtH16SHaE2W8NjJ8PXPo3s7b6R2KOb8Y2TyBPP85nt64mNmcjXLT7J4kDAWnzK4ELr8qzpPTjehf7qecq8qHHpnOy0HnI-LjneRMTTjAlpaYnN-AX36UXX6StFcj4f9StIRA91NPUCzbA9oryEQ4_YBLo1SAtNeNdiBPLK-Pp3wpKK-fG1sAhcAYBH3R2XIc5DACyTM9xjhUWeQ"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center text-xs font-bold text-primary">+7</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pending Applications / Management View -->
+<section class="bg-surface p-8 rounded-[2rem] flex flex-col gap-6 ghost-border">
+<h2 class="font-headline text-2xl font-bold text-primary">Pending Review</h2>
+<div class="flex flex-col gap-4">
+<!-- Application Row -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-4 bg-surface-container-low rounded-xl gap-4 group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<img alt="Student profile" class="w-14 h-14 rounded-full object-cover" data-alt="professional headshot of a young man with a slight smile in an office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg0r0Dl0hrLpa04ececnyMM1oqh_FdjotICAR2MjhnR6qC4DMS_nI9whzRj_3v7uKQJOYLZWrn2WPq-mTNiH6SMsl-Mg_1n1GP4SmtUlbPoDzR3FEqBUISzGxDyvnay-TuBYlSz0nydnfk6OThvw1lvpPPBgV-uAQBzlzllv1wvSRR_Ng7joI4E_aLT784sN_5M1WwBLZG-uk9m5Ji6KUWjN_CvKqGY0kmRyJvpaSfNLxuyHEhlktVfVTpPdtAWANYHNCSayfLOxg3"/>
+<div>
+<h4 class="font-headline font-bold text-primary">Michael Chen</h4>
+<p class="font-body text-sm text-on-surface-variant">Applied for Graphic Design Intern</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="text-primary font-label text-sm font-medium hover:underline px-4 py-2">View Profile</button>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-label text-sm font-bold hover:opacity-90 transition-opacity">Shortlist</button>
+</div>
+</div>
+<!-- Application Row -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-4 bg-surface-container-low rounded-xl gap-4 group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<div class="w-14 h-14 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-headline font-bold text-xl">
+                                    AL
+                                </div>
+<div>
+<h4 class="font-headline font-bold text-primary">Anna Larson</h4>
+<p class="font-body text-sm text-on-surface-variant">Applied for Data Entry Specialist</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="text-primary font-label text-sm font-medium hover:underline px-4 py-2">View Profile</button>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-label text-sm font-bold hover:opacity-90 transition-opacity">Shortlist</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Secondary Content (Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-8">
+<!-- Ratings & Feedback Overview -->
+<section class="bg-surface-container-highest bg-opacity-40 backdrop-blur-md p-8 rounded-[2rem] ambient-shadow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<h2 class="font-headline text-xl font-bold text-primary">Recent Feedback</h2>
+</div>
+<div class="flex flex-col items-center mb-8 pb-8 border-b border-outline-variant/20">
+<span class="font-headline text-6xl font-black text-primary">4.8</span>
+<div class="flex gap-1 text-tertiary-container my-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star_half</span>
+</div>
+<p class="font-label text-sm text-on-surface-variant">Based on 34 completed gigs</p>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Feedback Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label text-sm font-bold text-primary">"Great communication!"</span>
+<span class="text-xs text-on-surface-variant">2d ago</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant italic">"The project requirements were very clear and they were quick to respond to questions."</p>
+<span class="font-label text-xs text-primary-container mt-1">- Web Dev Project</span>
+</div>
+<!-- Feedback Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label text-sm font-bold text-primary">"Smooth process"</span>
+<span class="text-xs text-on-surface-variant">1w ago</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant italic">"Payment was prompt and the onboarding material was top notch."</p>
+<span class="font-label text-xs text-primary-container mt-1">- Content Writing Gig</span>
+</div>
+</div>
+</section>
+<!-- Small Promotional Card (Curator flavor) -->
+<div class="rounded-2xl overflow-hidden relative min-h-[240px] flex items-end p-6 ambient-shadow" data-alt="modern minimal office space with warm lighting and clean architectural lines" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC8ZxGSC3tr_JSnTBa-gT0YQJPvgWK7dHPHmyt0NGVpByPMdMy-36yJnW6d4l8tQSjZ12Y6J742azIDSFQrqwuFzCG8dZNUGatd8RILoN29it3mqi4yhVbU0Dc-HvNSJrh3fa2FfYxrbxj3MeHWHHsgTc-bKmHmjWFdgQFSeCxLeW2j5meZ-6N0m_dqUZvMXtGwDacZA9JNOABzZq9f0kAiM1OhPvODZUS-A_3To38sP33sl6dZBawED86qBwObTcY60z2c4fkgGg19'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
+<div class="relative z-10">
+<span class="bg-surface-container-lowest text-primary font-label text-xs px-2 py-1 rounded mb-3 inline-block font-bold">Pro Tip</span>
+<h3 class="font-headline text-xl font-bold text-on-primary mb-2">Attract Top Talent</h3>
+<p class="font-body text-sm text-on-primary/80">Enhance your company profile with our new multimedia gallery features.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full border-t border-slate-200/15 dark:border-slate-800/15 mt-auto">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<!-- Brand Logo -->
+<div class="text-lg font-bold text-blue-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+                Work Bank
+            </div>
+<!-- Links -->
+<ul class="flex flex-wrap justify-center gap-6">
+<li>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Terms of Service</a>
+</li>
+<li>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Privacy Policy</a>
+</li>
+<li>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Help Center</a>
+</li>
+<li>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Contact Support</a>
+</li>
+</ul>
+<!-- Copyright -->
+<div class="font-body text-sm text-slate-500 dark:text-slate-400">
+                © 2024 Work Bank for Students. The Digital Curator.
+            </div>
+</div>
+</footer>
+</body></html>

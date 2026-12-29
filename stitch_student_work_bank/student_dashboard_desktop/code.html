@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Bank - Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-tint": "#455f88",
+                        "outline": "#74777f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#321b00",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#001b3c",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-surface-variant": "#43474e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "on-primary-fixed": "#001b3c",
+                        "on-background": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00723f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#d6e3ff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed": "#88f9b0",
+                        "secondary-container": "#85f6ad",
+                        "tertiary-container": "#4f2e00",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-dim": "#c8dbff",
+                        "on-primary-container": "#86a0cd",
+                        "secondary-fixed-dim": "#6bdc96",
+                        "on-tertiary-container": "#c6955e",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "surface-variant": "#d6e3ff",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#006d3c",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#133057",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary": "#002045",
+                        "tertiary-fixed-dim": "#f2bc82"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm dark:shadow-none bg-slate-100 dark:bg-slate-900">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<!-- Brand -->
+<a class="text-2xl font-black tracking-tight text-blue-900 dark:text-white font-headline" href="#">Work Bank</a>
+<!-- Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all px-3 py-2 text-sm font-medium" href="#">Home</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all px-3 py-2 text-sm font-medium" href="#">Browse Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all px-3 py-2 text-sm font-medium" href="#">Post Work</a>
+<a class="text-blue-900 dark:text-blue-400 border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-bold text-sm font-medium px-3 py-2" href="#">Dashboard</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all px-4 py-2 scale-95 active:opacity-80 transition-transform">Login</button>
+<button class="bg-primary text-on-primary rounded-xl px-6 py-2 text-sm font-medium font-body bg-gradient-to-r from-primary to-primary-container scale-95 active:opacity-80 transition-transform">Register</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto px-6 py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Overview & Earnings -->
+<div class="lg:col-span-8 flex flex-col gap-12">
+<!-- Welcome Hero Banner -->
+<div class="bg-gradient-to-r from-primary to-primary-container rounded-xl p-8 text-on-primary relative overflow-hidden shadow-[0_20px_40px_rgba(0,27,60,0.06)]">
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<h1 class="font-headline text-3xl font-bold mb-2">Welcome back, Alex</h1>
+<p class="font-body text-inverse-on-surface opacity-90 max-w-md">Here's an overview of your active gigs and recent earnings. Keep up the great work.</p>
+</div>
+<div class="bg-surface-container-lowest/20 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-2 border border-surface-container-highest/30">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label text-sm font-medium text-white">Verified Student</span>
+</div>
+</div>
+<!-- Decorative Graphic (Abstract) -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-surface-variant/20 rounded-full blur-3xl"></div>
+<div class="absolute -right-10 -bottom-20 w-48 h-48 bg-secondary-container/20 rounded-full blur-2xl"></div>
+</div>
+<!-- Earning Summary Widget -->
+<section class="bg-surface-container-low rounded-xl p-8 flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline text-xl font-bold text-on-surface mb-1">Earning Summary</h2>
+<p class="font-body text-on-surface-variant text-sm">Your income over the last 30 days.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-lowest rounded-lg font-label text-sm font-medium text-on-surface shadow-[0_10px_20px_rgba(0,27,60,0.03)]">30 Days</button>
+<button class="px-4 py-2 hover:bg-surface-container-highest rounded-lg font-label text-sm font-medium text-on-surface-variant transition-colors">YTD</button>
+</div>
+</div>
+<!-- Chart Area (Placeholder for actual chart) -->
+<div class="w-full h-48 bg-surface-container-lowest rounded-lg border border-outline-variant/15 flex items-end px-4 py-6 gap-4 relative">
+<!-- Y Axis Labels -->
+<div class="absolute left-4 top-4 bottom-4 flex flex-col justify-between text-xs font-label text-on-surface-variant opacity-70">
+<span>$500</span>
+<span>$250</span>
+<span>$0</span>
+</div>
+<!-- Chart Bars -->
+<div class="flex-grow flex items-end justify-around pl-10 h-full">
+<div class="w-12 bg-surface-variant rounded-t-lg h-1/4 relative group hover:bg-surface-dim transition-colors">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs font-label opacity-0 group-hover:opacity-100 transition-opacity">$120</span>
+</div>
+<div class="w-12 bg-secondary-container rounded-t-lg h-3/4 relative group hover:bg-secondary-fixed transition-colors">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs font-label opacity-0 group-hover:opacity-100 transition-opacity">$350</span>
+</div>
+<div class="w-12 bg-surface-variant rounded-t-lg h-1/2 relative group hover:bg-surface-dim transition-colors">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs font-label opacity-0 group-hover:opacity-100 transition-opacity">$240</span>
+</div>
+<div class="w-12 bg-surface-variant rounded-t-lg h-1/3 relative group hover:bg-surface-dim transition-colors">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs font-label opacity-0 group-hover:opacity-100 transition-opacity">$180</span>
+</div>
+<div class="w-12 bg-gradient-to-t from-primary-container to-primary rounded-t-lg h-full relative group shadow-[0_10px_20px_rgba(0,32,69,0.2)]">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-2 py-1 rounded text-xs font-label">$480</span>
+</div>
+</div>
+</div>
+</section>
+<!-- My Gigs List -->
+<section class="flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h2 class="font-headline text-2xl font-bold text-on-surface">Active Gigs</h2>
+<a class="font-label text-sm font-medium text-primary hover:text-primary-container transition-colors flex items-center gap-1" href="#">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Gig Card 1: In Progress -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hover:bg-surface-bright shadow-[0_20px_40px_rgba(0,27,60,0.06)] transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group">
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">edit_document</span>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Research Assistant</h3>
+<p class="font-body text-sm text-on-surface-variant">Dept. of Sociology • Est. 10hrs/week</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 w-full md:w-auto">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full font-label text-xs font-medium w-fit">In Progress</span>
+<span class="font-headline font-bold text-lg text-on-surface">$25/hr</span>
+</div>
+</div>
+<!-- Gig Card 2: Accepted -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hover:bg-surface-bright shadow-[0_20px_40px_rgba(0,27,60,0.06)] transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group">
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Frontend Web Update</h3>
+<p class="font-body text-sm text-on-surface-variant">Campus Cafe • Fixed Project</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 w-full md:w-auto">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label text-xs font-medium w-fit">Accepted</span>
+<span class="font-headline font-bold text-lg text-on-surface">$150 Total</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Recommendations & Stats -->
+<div class="lg:col-span-4 flex flex-col gap-8">
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col gap-2">
+<span class="material-symbols-outlined text-surface-tint mb-2">work_history</span>
+<span class="font-headline text-2xl font-bold text-on-surface">12</span>
+<span class="font-label text-sm text-on-surface-variant">Completed</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col gap-2">
+<span class="material-symbols-outlined text-surface-tint mb-2">star_rate</span>
+<span class="font-headline text-2xl font-bold text-on-surface">4.9</span>
+<span class="font-label text-sm text-on-surface-variant">Average Rating</span>
+</div>
+</div>
+<!-- Skill-Based Recommendations -->
+<section class="bg-surface-container-low rounded-xl p-8 flex flex-col gap-6">
+<div>
+<h2 class="font-headline text-xl font-bold text-on-surface mb-1">Recommended for You</h2>
+<p class="font-body text-on-surface-variant text-sm">Based on your Python &amp; Data Analysis skills.</p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Rec Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg hover:shadow-[0_20px_40px_rgba(0,27,60,0.06)] transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline text-base font-bold text-on-surface group-hover:text-primary">Data Entry &amp; Cleaning</h3>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 transition-opacity">bookmark</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant mb-4 line-clamp-2">Assist with cleaning datasets for upcoming graduate research project. Need high attention to detail.</p>
+<div class="flex justify-between items-center">
+<div class="flex gap-2">
+<span class="bg-surface-container text-on-surface-variant px-2 py-1 rounded text-xs font-label">Python</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-1 rounded text-xs font-label">Excel</span>
+</div>
+<span class="font-headline font-bold text-sm text-on-surface">$20/hr</span>
+</div>
+</div>
+<!-- Rec Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg hover:shadow-[0_20px_40px_rgba(0,27,60,0.06)] transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline text-base font-bold text-on-surface group-hover:text-primary">Tutor: Intro to Comp Sci</h3>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 transition-opacity">bookmark</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant mb-4 line-clamp-2">Looking for a tutor for CS101. Need help understanding basic algorithms and Python syntax.</p>
+<div class="flex justify-between items-center">
+<div class="flex gap-2">
+<span class="bg-surface-container text-on-surface-variant px-2 py-1 rounded text-xs font-label">Tutoring</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-1 rounded text-xs font-label">Python</span>
+</div>
+<span class="font-headline font-bold text-sm text-on-surface">$25/hr</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3 border border-outline-variant/30 text-primary font-label text-sm font-medium rounded-lg hover:bg-surface-container-highest/50 transition-colors mt-2">Browse All Recommendations</button>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full border-t border-slate-200/15 dark:border-slate-800/15">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-lg font-bold text-blue-900 dark:text-white font-headline">Work Bank</div>
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors text-sm font-body" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors text-sm font-body" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors text-sm font-body" href="#">Help Center</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors text-sm font-body" href="#">Contact Support</a>
+</div>
+<div class="Inter body-sm text-slate-500 dark:text-slate-400 text-sm">© 2024 Work Bank for Students. The Digital Curator.</div>
+</div>
+</footer>
+</body></html>

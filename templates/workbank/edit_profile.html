@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile - Work Bank{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto w-full px-6 py-12">
+    <a href="{% url 'workbank:profile_detail' user.id %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant hover:text-primary mb-4">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Back to Profile
+    </a>
+    <h1 class="font-headline text-4xl font-bold text-primary mb-2">Edit Your Profile</h1>
+    <p class="text-on-surface-variant mb-8">Keep your profile polished to stand out in the Work Bank network.</p>
+
+    <div class="bg-surface-container-lowest rounded-2xl p-8 md:p-10 ambient-shadow">
+        {% if form.errors %}
+            <div class="mb-6 bg-error-container text-on-error-container px-4 py-3 rounded-xl text-sm">{{ form.errors }}</div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" class="space-y-8">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface mb-2">Display Name</label>
+                    <input name="display_name" value="{{ form.display_name.value|default:'' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface mb-2">Headline</label>
+                    <input name="headline" value="{{ form.headline.value|default:'' }}" placeholder="e.g., Computer Science Major, Junior" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface mb-2">Location</label>
+                    <input name="location" value="{{ form.location.value|default:'' }}" placeholder="Bengaluru, IN" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface mb-2">Avatar Image URL (optional)</label>
+                    <input name="avatar_url" type="url" value="{{ form.avatar_url.value|default:'' }}" placeholder="https://..." class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-on-surface mb-2">Bio</label>
+                    <textarea name="bio" rows="4" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest">{{ form.bio.value|default:'' }}</textarea>
+                </div>
+            </div>
+
+            {% if profile.role == 'student' %}
+                <div class="space-y-6 pt-4">
+                    <h2 class="font-headline text-lg font-bold text-primary bg-surface-container-low inline-block px-4 py-1.5 rounded-full">Student Details</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Skills (comma-separated)</label>
+                            <input name="skills" value="{{ form.skills.value|default:'' }}" placeholder="Python, React, Figma, Excel" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">University / School</label>
+                            <input name="education_school" value="{{ form.education_school.value|default:'' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Degree</label>
+                            <input name="education_degree" value="{{ form.education_degree.value|default:'' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Graduation Year</label>
+                            <input name="graduation_year" value="{{ form.graduation_year.value|default:'' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Base Hourly Rate (₹)</label>
+                            <input name="hourly_rate" type="number" step="0.01" value="{{ form.hourly_rate.value|default:'400' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Relevant Coursework</label>
+                            <input name="coursework" value="{{ form.coursework.value|default:'' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Weekdays Availability</label>
+                            <input name="availability_weekdays" value="{{ form.availability_weekdays.value|default:'Evenings Only' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Weekends Availability</label>
+                            <input name="availability_weekends" value="{{ form.availability_weekends.value|default:'Open Availability' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Max Hours / Week</label>
+                            <input name="max_hours_per_week" type="number" min="1" max="60" value="{{ form.max_hours_per_week.value|default:20 }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="space-y-6 pt-4">
+                    <h2 class="font-headline text-lg font-bold text-primary bg-surface-container-low inline-block px-4 py-1.5 rounded-full">Company Details</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Company Name</label>
+                            <input name="company_name" value="{{ form.company_name.value|default:'' }}" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Industry</label>
+                            <input name="company_industry" value="{{ form.company_industry.value|default:'' }}" placeholder="e.g., Fintech Startup" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-on-surface mb-2">Company Website</label>
+                            <input name="company_website" type="url" value="{{ form.company_website.value|default:'' }}" placeholder="https://..." class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-surface-container-lowest"/>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'workbank:profile_detail' user.id %}" class="px-6 py-3 rounded-xl font-semibold text-on-surface-variant hover:bg-surface-container-low">Cancel</a>
+                <button type="submit" class="bg-gradient-primary text-on-primary px-8 py-3 rounded-xl font-headline font-bold ambient-shadow hover:opacity-90">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

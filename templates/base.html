@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Work Bank for Students | The Digital Curator{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-tint": "#455f88",
+                        "outline": "#74777f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#321b00",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#001b3c",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-surface-variant": "#43474e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "on-primary-fixed": "#001b3c",
+                        "on-background": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00723f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#d6e3ff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed": "#88f9b0",
+                        "secondary-container": "#85f6ad",
+                        "tertiary-container": "#4f2e00",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-dim": "#c8dbff",
+                        "on-primary-container": "#86a0cd",
+                        "secondary-fixed-dim": "#6bdc96",
+                        "on-tertiary-container": "#c6955e",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "surface-variant": "#d6e3ff",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#006d3c",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#133057",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary": "#002045",
+                        "tertiary-fixed-dim": "#f2bc82"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-gradient-primary {
+            background: linear-gradient(to right, #002045, #1a365d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(to right, #002045, #1a365d);
+        }
+        .ambient-shadow {
+            box-shadow: 0 20px 40px rgba(0, 27, 60, 0.06);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(196, 198, 207, 0.15);
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed">
+    {% block navbar %}
+    <nav class="bg-white/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20 gap-6">
+            <div class="flex items-center gap-8 min-w-0">
+                <a class="text-2xl font-black tracking-tight text-primary font-headline flex items-center gap-2 shrink-0" href="{% url 'workbank:landing' %}">
+                    <span class="material-symbols-outlined fill-icon text-primary">account_balance</span>
+                    Work Bank
+                </a>
+                {% block nav_search %}{% endblock %}
+                <div class="hidden md:flex items-center gap-7">
+                    <a class="{% if active_nav == 'home' %}text-primary border-b-2 border-primary pb-1 font-bold{% else %}text-slate-500 hover:text-primary font-medium{% endif %} font-headline text-sm transition-colors duration-200" href="{% url 'workbank:landing' %}">Home</a>
+                    <a class="{% if active_nav == 'jobs' %}text-primary border-b-2 border-primary pb-1 font-bold{% else %}text-slate-500 hover:text-primary font-medium{% endif %} font-headline text-sm transition-colors duration-200" href="{% url 'workbank:job_list' %}">Browse Jobs</a>
+                    {% if user.is_authenticated and user.profile.role == 'employer' %}
+                        <a class="{% if active_nav == 'post' %}text-primary border-b-2 border-primary pb-1 font-bold{% else %}text-slate-500 hover:text-primary font-medium{% endif %} font-headline text-sm transition-colors duration-200" href="{% url 'workbank:post_job' %}">Post Work</a>
+                    {% elif not user.is_authenticated %}
+                        <a class="{% if active_nav == 'post' %}text-primary border-b-2 border-primary pb-1 font-bold{% else %}text-slate-500 hover:text-primary font-medium{% endif %} font-headline text-sm transition-colors duration-200" href="{% url 'workbank:register' %}?role=employer">Post Work</a>
+                    {% endif %}
+                    <a class="{% if active_nav == 'dashboard' %}text-primary border-b-2 border-primary pb-1 font-bold{% else %}text-slate-500 hover:text-primary font-medium{% endif %} font-headline text-sm transition-colors duration-200" href="{% url 'workbank:dashboard' %}">Dashboard</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'workbank:messages_inbox' %}" class="relative p-2 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Messages">
+                        <span class="material-symbols-outlined">chat_bubble</span>
+                        {% if unread_messages_count %}
+                            <span class="absolute -top-0.5 -right-0.5 bg-secondary text-on-secondary text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{{ unread_messages_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{% url 'workbank:my_profile' %}" class="hidden sm:flex items-center gap-2.5 bg-surface-container-low hover:bg-surface-container-high px-3 py-1.5 rounded-full transition-colors">
+                        {% if user.profile.avatar_src %}
+                            <img src="{{ user.profile.avatar_src }}" alt="{{ user.profile.full_name }}" class="w-7 h-7 rounded-full object-cover"/>
+                        {% else %}
+                            <div class="w-7 h-7 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center font-headline">{{ user.profile.initials }}</div>
+                        {% endif %}
+                        <span class="text-sm font-semibold text-primary font-headline max-w-[120px] truncate">{{ user.profile.full_name }}</span>
+                    </a>
+                    <form method="post" action="{% url 'workbank:logout' %}" data-api-logout="1">
+                        {% csrf_token %}
+                        <button type="submit" class="text-on-surface-variant hover:text-primary font-headline text-sm font-semibold px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'workbank:login' %}" class="hidden sm:inline-block text-on-surface-variant hover:text-primary transition-colors font-headline text-sm font-semibold px-4 py-2 hover:bg-surface-container-low rounded-lg">Login</a>
+                    <a href="{% url 'workbank:register' %}" class="bg-gradient-primary text-on-primary px-6 py-2.5 rounded-xl font-headline font-semibold text-sm hover:opacity-90 transition-opacity ambient-shadow">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    {% endblock %}
+
+    {% if messages %}
+        <div class="max-w-7xl mx-auto w-full px-6 pt-5 space-y-2 z-40">
+            {% for message in messages %}
+                <div class="flex items-center justify-between gap-4 px-5 py-3.5 rounded-xl ambient-shadow text-sm font-medium
+                    {% if message.tags == 'error' %}bg-error-container text-on-error-container
+                    {% elif message.tags == 'warning' %}bg-tertiary-fixed text-on-tertiary-fixed-variant
+                    {% elif message.tags == 'success' %}bg-secondary-container text-on-secondary-container
+                    {% else %}bg-surface-container-high text-primary{% endif %}">
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] fill-icon">
+                            {% if message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% elif message.tags == 'success' %}check_circle{% else %}info{% endif %}
+                        </span>
+                        <span>{{ message }}</span>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">
+                        <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="flex-grow flex flex-col">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer class="bg-surface-container-low w-full mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+            <a href="{% url 'workbank:landing' %}" class="text-lg font-bold text-primary font-headline flex items-center gap-2">
+                <span class="material-symbols-outlined fill-icon text-primary">account_balance</span>
+                Work Bank
+            </a>
+            <div class="flex flex-wrap items-center justify-center gap-6">
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm" href="{% url 'workbank:info_page' 'terms' %}">Terms of Service</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm" href="{% url 'workbank:info_page' 'privacy' %}">Privacy Policy</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm" href="{% url 'workbank:info_page' 'help' %}">Help Center</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm" href="{% url 'workbank:info_page' 'contact' %}">Contact Support</a>
+            </div>
+            <div class="text-on-surface-variant font-body text-sm text-center md:text-right">
+                © 2026 Work Bank for Students. The Digital Curator.
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+    <script src="{% static 'js/api.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

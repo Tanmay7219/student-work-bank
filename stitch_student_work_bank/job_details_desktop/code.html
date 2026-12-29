@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Details - Junior UI/UX Designer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffddba",
+                      "on-tertiary-fixed-variant": "#633f0f",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#00210f",
+                      "inverse-on-surface": "#ecf1ff",
+                      "surface-tint": "#455f88",
+                      "outline": "#74777f",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f9f9ff",
+                      "tertiary": "#321b00",
+                      "outline-variant": "#c4c6cf",
+                      "surface-container-high": "#dee8ff",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#001b3c",
+                      "on-tertiary-fixed": "#2b1700",
+                      "on-surface-variant": "#43474e",
+                      "error": "#ba1a1a",
+                      "surface-container": "#e7eeff",
+                      "on-primary-fixed": "#001b3c",
+                      "on-background": "#001b3c",
+                      "primary-container": "#1a365d",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#00723f",
+                      "primary-fixed-dim": "#adc7f7",
+                      "primary-fixed": "#d6e3ff",
+                      "surface-container-highest": "#d6e3ff",
+                      "surface-container-low": "#f0f3ff",
+                      "secondary-fixed": "#88f9b0",
+                      "secondary-container": "#85f6ad",
+                      "tertiary-container": "#4f2e00",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#adc7f7",
+                      "surface-dim": "#c8dbff",
+                      "on-primary-container": "#86a0cd",
+                      "secondary-fixed-dim": "#6bdc96",
+                      "on-tertiary-container": "#c6955e",
+                      "on-secondary-fixed-variant": "#00522c",
+                      "surface-variant": "#d6e3ff",
+                      "on-primary-fixed-variant": "#2d476f",
+                      "secondary": "#006d3c",
+                      "background": "#f9f9ff",
+                      "inverse-surface": "#133057",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#f9f9ff",
+                      "primary": "#002045",
+                      "tertiary-fixed-dim": "#f2bc82"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Manrope"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+      </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm dark:shadow-none No-line rule: use bg-slate-100 dark:bg-slate-900 for sectioning">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black tracking-tight text-blue-900 dark:text-white font-headline" href="#">Work Bank</a>
+<!-- Search on Left -->
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-outline mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none focus:ring-0 text-sm font-body text-on-surface placeholder:text-outline w-64" placeholder="Search gigs..." type="text"/>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-body text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg px-3 py-2 scale-95 active:opacity-80 transition-transform" href="#">Home</a>
+<a class="text-blue-900 dark:text-blue-400 border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-bold font-body text-sm hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg px-3 pt-2 scale-95 active:opacity-80 transition-transform" href="#">Browse Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-body text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg px-3 py-2 scale-95 active:opacity-80 transition-transform" href="#">Post Work</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-body text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg px-3 py-2 scale-95 active:opacity-80 transition-transform" href="#">Dashboard</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-blue-900 dark:text-blue-400 font-body text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg px-4 py-2 transition-all" href="#">Login</a>
+<a class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-body text-sm font-medium rounded-xl px-6 py-2 hover:opacity-90 transition-opacity shadow-[0_20px_40px_rgba(0,27,60,0.06)]" href="#">Register</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto px-6 py-12 lg:py-24 w-full">
+<!-- Job Header (Hero) -->
+<header class="mb-16 relative">
+<div class="flex flex-col md:flex-row gap-8 items-start justify-between">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-secondary-container text-on-secondary-container text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider font-label">Active Listing</span>
+<span class="text-on-surface-variant text-sm font-body flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                            Posted 2 days ago
+                        </span>
+</div>
+<h1 class="text-5xl md:text-6xl font-extrabold text-primary font-headline leading-tight tracking-tight mb-4">Junior UI/UX Designer</h1>
+<div class="flex flex-wrap gap-6 text-on-surface-variant font-body">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span>Remote / Async</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span>Project-Based (2-4 Weeks)</span>
+</div>
+</div>
+</div>
+<!-- Highlight Metrics -->
+<div class="bg-surface-container-low rounded-2xl p-6 min-w-[240px] flex flex-col justify-center border border-outline-variant/15">
+<span class="text-outline text-sm font-medium mb-1 font-body">Compensation</span>
+<span class="text-4xl font-black text-secondary font-headline mb-2">$45<span class="text-xl text-on-surface-variant font-medium">/hr</span></span>
+<div class="h-1 w-12 bg-secondary rounded-full mb-3"></div>
+<span class="text-xs text-on-surface-variant font-body">Estimated total: $1,200 - $1,800</span>
+</div>
+</div>
+</header>
+<!-- Asymmetric Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 relative">
+<!-- Left Column: Full Description -->
+<div class="lg:col-span-8 space-y-16">
+<!-- About the Gig -->
+<section>
+<h2 class="text-2xl font-bold text-primary font-headline mb-6">The Opportunity</h2>
+<div class="prose prose-lg text-on-surface-variant font-body leading-relaxed max-w-none">
+<p class="mb-4">We are looking for a hungry, detail-oriented Junior UI/UX Designer to help us revamp our core onboarding flow. You won't just be pushing pixels; you'll be actively participating in user research synthesis and wireframing before moving to high-fidelity designs.</p>
+<p>This is a fantastic opportunity for a student or recent grad looking to add a shipped, impactful project to their portfolio. We value thoughtful interaction design and a deep understanding of component-based systems over flashy, impractical dribbble shots.</p>
+</div>
+</section>
+<!-- Requirements Bento -->
+<section>
+<h2 class="text-2xl font-bold text-primary font-headline mb-6">What We're Looking For</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_rgba(0,27,60,0.02)] group hover:bg-surface-bright transition-colors duration-300">
+<span class="material-symbols-outlined text-surface-tint mb-4 text-3xl" data-icon="design_services">design_services</span>
+<h3 class="font-bold text-on-surface font-headline mb-2">Figma Fluency</h3>
+<p class="text-sm text-on-surface-variant font-body">Strong understanding of Auto Layout, components, and variables.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_rgba(0,27,60,0.02)] group hover:bg-surface-bright transition-colors duration-300">
+<span class="material-symbols-outlined text-surface-tint mb-4 text-3xl" data-icon="psychology">psychology</span>
+<h3 class="font-bold text-on-surface font-headline mb-2">UX Thinking</h3>
+<p class="text-sm text-on-surface-variant font-body">Ability to articulate design decisions based on user needs, not just aesthetics.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_rgba(0,27,60,0.02)] group hover:bg-surface-bright transition-colors duration-300">
+<span class="material-symbols-outlined text-surface-tint mb-4 text-3xl" data-icon="communication">communication</span>
+<h3 class="font-bold text-on-surface font-headline mb-2">Clear Communicator</h3>
+<p class="text-sm text-on-surface-variant font-body">Comfortable presenting work asynchronously via Loom or Slack.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_rgba(0,27,60,0.02)] group hover:bg-surface-bright transition-colors duration-300">
+<span class="material-symbols-outlined text-surface-tint mb-4 text-3xl" data-icon="inventory_2">inventory_2</span>
+<h3 class="font-bold text-on-surface font-headline mb-2">Portfolio</h3>
+<p class="text-sm text-on-surface-variant font-body">Must have at least 2 case studies showing end-to-end process.</p>
+</div>
+</div>
+</section>
+<!-- Project Timeline -->
+<section class="bg-surface-container-low rounded-2xl p-8 lg:p-12 border border-outline-variant/15">
+<h2 class="text-2xl font-bold text-primary font-headline mb-8">Project Milestones</h2>
+<div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-outline-variant/30 before:to-transparent">
+<!-- Milestone 1 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-surface bg-secondary-container shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+<span class="material-symbols-outlined text-on-secondary-container text-sm fill-icon" data-icon="check_circle">check_circle</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-surface-container-lowest p-5 rounded-xl shadow-[0_10px_20px_rgba(0,27,60,0.03)] group-hover:-translate-y-1 transition-transform">
+<span class="text-xs text-secondary font-bold uppercase tracking-wide font-label mb-1 block">Week 1</span>
+<h4 class="font-bold text-on-surface font-headline">Research &amp; Wireframes</h4>
+<p class="text-sm text-on-surface-variant mt-2 font-body">Audit existing flow, competitive analysis, and low-fidelity structural maps.</p>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-surface bg-surface-container-high shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+<span class="text-outline text-sm font-bold">2</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-surface-container-lowest p-5 rounded-xl shadow-[0_10px_20px_rgba(0,27,60,0.03)] group-hover:-translate-y-1 transition-transform">
+<span class="text-xs text-outline font-bold uppercase tracking-wide font-label mb-1 block">Week 2-3</span>
+<h4 class="font-bold text-on-surface font-headline">High-Fidelity Design</h4>
+<p class="text-sm text-on-surface-variant mt-2 font-body">Applying visual language, component creation, and prototyping.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Employer Info & Action (Sticky) -->
+<div class="lg:col-span-4">
+<div class="sticky top-28 space-y-8">
+<!-- Quick Apply Card -->
+<div class="bg-gradient-to-br from-primary to-primary-container rounded-2xl p-8 shadow-[0_20px_40px_rgba(0,27,60,0.1)] text-on-primary">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Ready to start?</h3>
+<p class="text-primary-fixed-dim text-sm font-body">Deadline: Oct 24, 2024</p>
+</div>
+<button aria-label="Save for later" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-on-primary" data-icon="bookmark_border">bookmark_border</span>
+</button>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-bold font-body py-4 rounded-xl text-lg hover:bg-secondary/90 transition-colors shadow-[0_10px_20px_rgba(0,109,60,0.2)] flex items-center justify-center gap-2 mb-4">
+                            Apply Now
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-primary-fixed-dim font-body">Takes ~3 mins. Requires portfolio link.</p>
+</div>
+<!-- Employer Info Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_20px_40px_rgba(0,27,60,0.02)] border border-outline-variant/15">
+<h3 class="text-sm font-bold text-outline uppercase tracking-wider font-label mb-6">About the Client</h3>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden shrink-0">
+<!-- Placeholder for Client Logo -->
+<span class="text-2xl font-black text-primary font-headline">A</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface font-headline text-lg">Acme Digital</h4>
+<p class="text-sm text-on-surface-variant font-body">Fintech Startup</p>
+</div>
+</div>
+<!-- Verification Status -->
+<div class="bg-surface-container p-4 rounded-xl mb-6 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary fill-icon shrink-0" data-icon="verified">verified</span>
+<div>
+<h5 class="text-sm font-bold text-on-surface font-body mb-1">Verified Client</h5>
+<p class="text-xs text-on-surface-variant font-body">Payment method on file. 5+ completed projects on Work Bank.</p>
+</div>
+</div>
+<ul class="space-y-4 text-sm font-body">
+<li class="flex items-center justify-between">
+<span class="text-on-surface-variant">Member since</span>
+<span class="font-medium text-on-surface">Jan 2023</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-on-surface-variant">Location</span>
+<span class="font-medium text-on-surface">San Francisco, CA</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-on-surface-variant">Avg. Rating</span>
+<span class="font-medium text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary-fixed-dim fill-icon" data-icon="star">star</span>
+                                    4.9 (12 reviews)
+                                </span>
+</li>
+</ul>
+<button class="w-full mt-6 py-2 text-primary font-medium font-body text-sm hover:bg-surface-container-low rounded-lg transition-colors">
+                            View Client Profile
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full border-t border-slate-200/15 dark:border-slate-800/15 mt-auto">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-lg font-bold text-blue-900 dark:text-white font-headline">Work Bank</div>
+<div class="text-slate-500 dark:text-slate-400 font-body text-sm text-center md:text-left">
+                © 2024 Work Bank for Students. The Digital Curator.
+            </div>
+<div class="flex flex-wrap justify-center md:justify-end gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80 font-body text-sm" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80 font-body text-sm" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80 font-body text-sm" href="#">Help Center</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80 font-body text-sm" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

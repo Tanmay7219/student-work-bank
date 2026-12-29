@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Bank - Browse Jobs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-tint": "#455f88",
+                        "outline": "#74777f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#321b00",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#001b3c",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-surface-variant": "#43474e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "on-primary-fixed": "#001b3c",
+                        "on-background": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00723f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#d6e3ff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed": "#88f9b0",
+                        "secondary-container": "#85f6ad",
+                        "tertiary-container": "#4f2e00",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-dim": "#c8dbff",
+                        "on-primary-container": "#86a0cd",
+                        "secondary-fixed-dim": "#6bdc96",
+                        "on-tertiary-container": "#c6955e",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "surface-variant": "#d6e3ff",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#006d3c",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#133057",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary": "#002045",
+                        "tertiary-fixed-dim": "#f2bc82"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .ambient-shadow {
+            box-shadow: 0 20px 40px rgba(0, 27, 60, 0.06);
+        }
+        .glass-panel {
+            background-color: rgba(249, 249, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #002045 0%, #1a365d 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2">
+<span class="text-2xl font-black tracking-tight text-blue-900 dark:text-white font-headline">Work Bank</span>
+</div>
+<!-- Search Bar (on_left logic, but centered here for balance as per typical desktop nav) -->
+<div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-on-surface focus:ring-2 focus:ring-primary-fixed placeholder:text-outline text-sm transition-all shadow-none" placeholder="Search opportunities..." type="text"/>
+</div>
+<!-- Navigation Links -->
+<ul class="hidden md:flex items-center gap-6 font-label text-sm font-medium">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors" href="#">Home</a></li>
+<li><a class="text-blue-900 dark:text-blue-400 border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-bold" href="#">Browse Jobs</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors" href="#">Post Work</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors" href="#">Dashboard</a></li>
+</ul>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:block text-primary font-label text-sm font-medium hover:text-primary-container transition-colors">Login</button>
+<button class="gradient-bg text-on-primary px-5 py-2 rounded-xl font-label text-sm font-medium hover:opacity-90 transition-opacity scale-95 active:opacity-80 transition-transform">Register</button>
+</div>
+</div>
+<!-- No-line rule separation -->
+<div class="w-full h-px bg-slate-100 dark:bg-slate-900"></div>
+</nav>
+<!-- Main Content Layout -->
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row gap-12 w-full flex-1">
+<!-- Sidebar Filters (Asymmetric Left Column) -->
+<aside class="w-full md:w-64 flex-shrink-0 flex flex-col gap-8">
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow">
+<h2 class="font-headline font-bold text-lg text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">filter_list</span>
+                    Curate
+                </h2>
+<!-- Category Filter -->
+<div class="mb-8">
+<h3 class="font-label text-sm font-semibold text-on-surface-variant mb-4 uppercase tracking-wider">Category</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Web Development</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" type="checkbox"/>
+<span class="text-sm text-primary font-medium transition-colors">Content Creation</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Data Entry &amp; Admin</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Graphic Design</span>
+</label>
+</div>
+</div>
+<!-- Pay Range Filter -->
+<div class="mb-8">
+<h3 class="font-label text-sm font-semibold text-on-surface-variant mb-4 uppercase tracking-wider">Pay Range (₹/hr)</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<input class="w-20 bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm text-on-surface focus:ring-2 focus:ring-primary-fixed placeholder:text-outline transition-all" placeholder="Min" type="number"/>
+<span class="text-outline-variant">-</span>
+<input class="w-20 bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm text-on-surface focus:ring-2 focus:ring-primary-fixed placeholder:text-outline transition-all" placeholder="Max" type="number"/>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="2000" min="100" type="range" value="500"/>
+<div class="flex justify-between text-xs text-on-surface-variant">
+<span>₹100</span>
+<span>₹2000+</span>
+</div>
+</div>
+</div>
+<!-- Deadline Filter -->
+<div>
+<h3 class="font-label text-sm font-semibold text-on-surface-variant mb-4 uppercase tracking-wider">Deadline</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-radio h-4 w-4 text-primary border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" name="deadline" type="radio"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Anytime</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-radio h-4 w-4 text-primary border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" name="deadline" type="radio"/>
+<span class="text-sm text-primary font-medium transition-colors">Within 7 Days</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-radio h-4 w-4 text-primary border-outline-variant focus:ring-primary-fixed bg-surface-container-low transition-all" name="deadline" type="radio"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Within 30 Days</span>
+</label>
+</div>
+</div>
+</div>
+<button class="w-full bg-surface-container-low text-primary font-label font-medium py-3 rounded-xl hover:bg-surface-container-high transition-colors">Clear All Filters</button>
+</aside>
+<!-- Main Listing Area (Expansive Right Column) -->
+<main class="flex-1">
+<!-- Header/Meta -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-headline text-3xl font-bold text-primary mb-2">Curated Opportunities</h1>
+<p class="font-body text-on-surface-variant">Showing 24 high-value roles matching your criteria.</p>
+</div>
+<div class="hidden sm:flex items-center gap-2 text-sm">
+<span class="text-on-surface-variant">Sort by:</span>
+<select class="bg-surface-container-lowest border-none rounded-lg py-1.5 pl-3 pr-8 text-primary font-medium focus:ring-2 focus:ring-primary-fixed cursor-pointer shadow-sm">
+<option>Most Relevant</option>
+<option>Highest Pay</option>
+<option>Newest</option>
+</select>
+</div>
+</div>
+<!-- Job Cards Grid (Using flex column with large gaps to avoid strict grid feel) -->
+<div class="flex flex-col gap-8">
+<!-- Card 1: Featured/Active -->
+<article class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden transition-all duration-300 hover:bg-surface-bright ambient-shadow group">
+<!-- Subtle Accent for featured -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-secondary to-secondary-fixed"></div>
+<div class="flex flex-col sm:flex-row gap-6 items-start">
+<!-- Logo Placeholder / Asymmetric layout -->
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-3xl">campaign</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="inline-block bg-secondary-container text-on-secondary-container text-xs font-semibold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">Active</span>
+<h2 class="font-headline text-xl font-bold text-primary leading-tight group-hover:text-primary-container transition-colors">Technical Blog Writer - React Ecosystem</h2>
+<p class="font-body text-sm text-on-surface-variant mt-1">DevCorp Solutions • Remote</p>
+</div>
+<div class="text-right">
+<p class="font-headline text-2xl font-bold text-secondary">₹800<span class="text-sm font-normal text-on-surface-variant">/hr</span></p>
+</div>
+</div>
+<p class="font-body text-on-surface mt-4 mb-6 leading-relaxed">
+                                Seeking a computer science student to write in-depth technical tutorials covering React, Next.js, and modern state management. Must be able to explain complex concepts with clarity and provide working code snippets.
+                            </p>
+<div class="flex justify-between items-center pt-4 border-t border-surface-container-low">
+<div class="flex gap-2">
+<span class="bg-surface-container text-on-surface-variant text-xs px-3 py-1 rounded-md">Content</span>
+<span class="bg-surface-container text-on-surface-variant text-xs px-3 py-1 rounded-md">React</span>
+</div>
+<div class="flex gap-3">
+<button class="text-primary hover:text-primary-container p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-xl font-label font-medium hover:opacity-90 transition-opacity">Apply Now</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: Standard -->
+<article class="bg-surface-container-lowest rounded-xl p-8 relative transition-all duration-300 hover:bg-surface-bright ambient-shadow group">
+<div class="flex flex-col sm:flex-row gap-6 items-start">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-3xl">brush</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h2 class="font-headline text-xl font-bold text-primary leading-tight group-hover:text-primary-container transition-colors">Social Media Graphics Creator</h2>
+<p class="font-body text-sm text-on-surface-variant mt-1">Stellar Marketing • Hybrid (Mumbai)</p>
+</div>
+<div class="text-right">
+<p class="font-headline text-2xl font-bold text-primary">₹400<span class="text-sm font-normal text-on-surface-variant">/hr</span></p>
+</div>
+</div>
+<p class="font-body text-on-surface mt-4 mb-6 leading-relaxed">
+                                Create engaging visual assets for Instagram and LinkedIn campaigns. We provide the copy and brand guidelines; you provide the creative execution. Perfect for design students building a portfolio.
+                            </p>
+<div class="flex justify-between items-center pt-4 border-t border-surface-container-low">
+<div class="flex gap-2">
+<span class="bg-surface-container text-on-surface-variant text-xs px-3 py-1 rounded-md">Graphic Design</span>
+<span class="bg-surface-container text-on-surface-variant text-xs px-3 py-1 rounded-md">Figma</span>
+</div>
+<div class="flex gap-3">
+<button class="text-primary hover:text-primary-container p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-xl font-label font-medium hover:opacity-90 transition-opacity">Apply Now</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Standard -->
+<article class="bg-surface-container-lowest rounded-xl p-8 relative transition-all duration-300 hover:bg-surface-bright ambient-shadow group">
+<div class="flex flex-col sm:flex-row gap-6 items-start">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-3xl">table_chart</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h2 class="font-headline text-xl font-bold text-primary leading-tight group-hover:text-primary-container transition-colors">Data Cleanup &amp; Organization</h2>
+<p class="font-body text-sm text-on-surface-variant mt-1">Acme Logistics • Remote</p>
+</div>
+<div class="text-right">
+<p class="font-headline text-2xl font-bold text-primary">₹300<span class="text-sm font-normal text-on-surface-variant">/hr</span></p>
+</div>
+</div>
+<p class="font-body text-on-surface mt-4 mb-6 leading-relaxed">
+                                Short-term project (est. 15 hours) to clean and format customer databases in Excel. Attention to detail is paramount. Flexible hours, but needs completion by end of week.
+                            </p>
+<div class="flex justify-between items-center pt-4 border-t border-surface-container-low">
+<div class="flex gap-2">
+<span class="bg-surface-container text-on-surface-variant text-xs px-3 py-1 rounded-md">Admin</span>
+<span class="bg-surface-container text-on-surface-variant text-xs px-3 py-1 rounded-md">Excel</span>
+</div>
+<div class="flex gap-3">
+<button class="text-primary hover:text-primary-container p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-xl font-label font-medium hover:opacity-90 transition-opacity">Apply Now</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Load More (Asymmetric placement) -->
+<div class="mt-12 flex justify-center">
+<button class="border-2 border-surface-container-low text-primary font-headline font-bold px-8 py-3 rounded-xl hover:bg-surface-container-low transition-colors">Load More Opportunities</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-slate-50 dark:bg-slate-950">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<span class="text-lg font-bold text-blue-900 dark:text-white font-headline">Work Bank</span>
+<ul class="flex flex-wrap justify-center gap-6 font-body text-sm">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Terms of Service</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Help Center</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors opacity-100 hover:opacity-80" href="#">Contact Support</a></li>
+</ul>
+<p class="text-slate-500 dark:text-slate-400 font-body text-sm">© 2024 Work Bank for Students. The Digital Curator.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Bank for Students | The Digital Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-tint": "#455f88",
+                        "outline": "#74777f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#321b00",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#001b3c",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-surface-variant": "#43474e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "on-primary-fixed": "#001b3c",
+                        "on-background": "#001b3c",
+                        "primary-container": "#1a365d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00723f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#d6e3ff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed": "#88f9b0",
+                        "secondary-container": "#85f6ad",
+                        "tertiary-container": "#4f2e00",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-dim": "#c8dbff",
+                        "on-primary-container": "#86a0cd",
+                        "secondary-fixed-dim": "#6bdc96",
+                        "on-tertiary-container": "#c6955e",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "surface-variant": "#d6e3ff",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#006d3c",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#133057",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary": "#002045",
+                        "tertiary-fixed-dim": "#f2bc82"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-gradient-primary {
+            background: linear-gradient(to right, #002045, #1a365d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(to right, #002045, #1a365d);
+        }
+        .ambient-shadow {
+            box-shadow: 0 20px 40px rgba(0, 27, 60, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm dark:shadow-none transition-all duration-300">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<div class="flex items-center gap-12">
+<a class="text-2xl font-black tracking-tight text-blue-900 dark:text-white font-headline" href="#">Work Bank</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-900 dark:text-blue-400 border-b-2 border-blue-900 dark:border-blue-400 pb-1 font-bold font-headline text-sm transition-colors duration-200" href="#">Home</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-headline text-sm font-medium" href="#">Browse Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-headline text-sm font-medium" href="#">Post Work</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-headline text-sm font-medium" href="#">Dashboard</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors font-headline text-sm font-medium px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg scale-95 active:opacity-80 transition-transform">
+                    Login
+                </button>
+<button class="bg-gradient-primary text-on-primary px-6 py-2.5 rounded-xl font-headline font-semibold text-sm hover:opacity-90 transition-opacity ambient-shadow scale-95 active:opacity-80 transition-transform">
+                    Register
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col">
+<!-- Hero Section: Asymmetrical & Editorial -->
+<section class="relative w-full pt-24 pb-32 overflow-hidden bg-surface">
+<!-- Decorative Background Element -->
+<div class="absolute top-0 right-0 w-2/3 h-full bg-surface-container-low rounded-bl-[120px] -z-10"></div>
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<!-- Hero Typography & CTAs -->
+<div class="lg:col-span-7 flex flex-col z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm font-medium mb-8 w-max">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+                        The Premium Student Network
+                    </div>
+<h1 class="font-headline font-extrabold text-[3.5rem] leading-[1.1] tracking-tight text-on-surface mb-6">
+                        Empowering the <br/>
+<span class="text-gradient-primary">Student Workforce</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg max-w-xl mb-12 leading-relaxed">
+                        A curated marketplace connecting ambitious students with premium, flexible opportunities. Build your resume, or find top-tier student talent to scale your business.
+                    </p>
+<div class="flex flex-wrap items-center gap-4">
+<button class="bg-gradient-primary text-on-primary px-8 py-4 rounded-xl font-headline font-bold text-base hover:opacity-90 transition-opacity ambient-shadow flex items-center gap-2">
+                            Find Work <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<button class="bg-surface-container-lowest text-on-surface px-8 py-4 rounded-xl font-headline font-bold text-base hover:bg-surface-bright transition-colors border border-outline-variant/15 flex items-center gap-2">
+                            Post a Job <span class="material-symbols-outlined text-xl">add_circle</span>
+</button>
+</div>
+<!-- High-Impact Stats (Bento-style row) -->
+<div class="mt-16 grid grid-cols-2 md:grid-cols-3 gap-8">
+<div>
+<div class="font-headline font-extrabold text-3xl text-primary mb-1">15k+</div>
+<div class="font-label text-sm text-on-surface-variant font-medium">Students Placed</div>
+</div>
+<div>
+<div class="font-headline font-extrabold text-3xl text-secondary mb-1">$2M+</div>
+<div class="font-label text-sm text-on-surface-variant font-medium">Student Earnings</div>
+</div>
+<div class="hidden md:block">
+<div class="font-headline font-extrabold text-3xl text-primary mb-1">4.9/5</div>
+<div class="font-label text-sm text-on-surface-variant font-medium">Average Rating</div>
+</div>
+</div>
+</div>
+<!-- Hero Image Area (Asymmetrical overlap) -->
+<div class="lg:col-span-5 relative z-10 hidden lg:block">
+<div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden ambient-shadow">
+<img alt="Student working on laptop in modern university library" class="w-full h-full object-cover" data-alt="Young diverse college students collaborating on laptops in a modern, well-lit university library with large windows and soft natural sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJJHHI4riS7_Esx7jmiHNih7BuKT6Wc63f8Rjrdt3aTYDpQ6egUYzjLE_ECHvWOkw8t1x6H6NktE6zukl8aSEZ-jXD_GjPA_EokgQ6z_1L6IVfkEzUgaafFRUliI5OUcDNSawuRO1vxhzBKilhZrCPfIfll8LZMxFjfT38loMg2SKildBI_Gf--zwP8Q2vITs46-RTw_nWY1ASmdKz_hQuvJ5TsakPkbPs4iR1vxNxccDYK68AL_bCzFT7kqp2aIdgsuO6MqXjpOKy"/>
+<!-- Floating Glass Card -->
+<div class="absolute bottom-8 -left-12 bg-white/80 backdrop-blur-md p-5 rounded-xl border border-white/20 ambient-shadow w-64">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">work</span>
+</div>
+<div>
+<div class="font-headline font-bold text-on-surface text-sm">Marketing Intern</div>
+<div class="font-label text-on-surface-variant text-xs">Acme Corp • Remote</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-outline-variant/15">
+<span class="font-headline font-bold text-secondary text-sm">$25/hr</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider">Hired</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section: Tonal Shift -->
+<section class="py-32 bg-surface-container-low w-full relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-20">
+<h2 class="font-headline font-extrabold text-[2.5rem] leading-tight text-on-surface mb-4">A Dual-Sided Masterpiece</h2>
+<p class="font-body text-on-surface-variant text-lg">Curated connections that work for both ambitious students and growing businesses.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+<!-- For Students -->
+<div class="bg-surface-container-lowest rounded-2xl p-10 ambient-shadow border border-outline-variant/15 hover:bg-surface-bright transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+<div class="w-14 h-14 bg-primary-fixed rounded-xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl">school</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-4">For Students</h3>
+<p class="font-body text-on-surface-variant mb-8 leading-relaxed">
+                            Access premium, vetted opportunities that fit your academic schedule. Build a robust portfolio of real-world experience while earning competitive rates.
+                        </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<span class="font-body text-on-surface-variant">Flexible, high-paying roles</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<span class="font-body text-on-surface-variant">Direct contact with employers</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<span class="font-body text-on-surface-variant">Verified skill endorsements</span>
+</li>
+</ul>
+<a class="inline-flex items-center gap-2 font-headline font-bold text-primary hover:text-primary-container transition-colors" href="#">
+                            Explore Student Perks <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- For Employers -->
+<div class="bg-surface-container-lowest rounded-2xl p-10 ambient-shadow border border-outline-variant/15 hover:bg-surface-bright transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+<div class="w-14 h-14 bg-secondary-container rounded-xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">domain</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-4">For Employers</h3>
+<p class="font-body text-on-surface-variant mb-8 leading-relaxed">
+                            Tap into a curated pool of hungry, educated talent ready to execute. Post targeted roles and find the perfect fit for short-term projects or long-term growth.
+                        </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<span class="font-body text-on-surface-variant">Pre-vetted university talent</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<span class="font-body text-on-surface-variant">Seamless hiring dashboard</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<span class="font-body text-on-surface-variant">Cost-effective scaling</span>
+</li>
+</ul>
+<a class="inline-flex items-center gap-2 font-headline font-bold text-primary hover:text-primary-container transition-colors" href="#">
+                            View Employer Plans <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full mt-auto">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-lg font-bold text-blue-900 dark:text-white font-headline">Work Bank</div>
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors font-body text-sm" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors font-body text-sm" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors font-body text-sm" href="#">Help Center</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 transition-colors font-body text-sm" href="#">Contact Support</a>
+</div>
+<div class="text-slate-500 dark:text-slate-400 font-body text-sm text-center md:text-right">
+                © 2024 Work Bank for Students. The Digital Curator.
+            </div>
+</div>
+</footer>
+</body></html>
